@@ -30,7 +30,7 @@ Run this checklist mentally and via commands before declaring any scene ready to
 - [ ] Characters in the same beat satisfy scale-aware spacing: `distXZ >= 1.5 * (scaleA + scaleB)` (`>= 3.0` for normal `scale=1` characters) and **`>= 2.1 * (scaleA + scaleB)`** (`>= 6.93` against a `scale=2.3` giant monster) across the entire `pos -> moveTo` path so swinging arms never clip.
 - [ ] Giant characters (`scale > 1.5`) are placed in open zones (e.g. `RobloxTown` street `z = -3.8..+3.8`), never inside City Hall (`z = -15..-9.0`) or trees (`±9.2, -7.8`).
 - [ ] Extras only appear in the beats they belong to (gated via `BEATS[beatId].actors`).
-- [ ] Every dialogue beat frames the active speaker (`speakerMcu` or `lowAngle`) on their X axis with no other character between camera and speaker.
+- [ ] **9:16 Frustum Fit**: `1080x1920` has `aspect = 0.5625` (`halfWidth = distance * tan(fov/2) * 0.5625`). For 3-person group shots, keep outer actors within `±3.1` with `fov: 58, distance >= 12.2`. For `twoShot` / `lowAngle` / `speakerMcu` with `scale > 1` monsters, let `DirectedShort` auto-scale distance & `lookAt.y` (or set `fov: 58–62`).
 - [ ] No static holds: every shot uses a `cameraPresets` helper or `from` -> `to` interpolation.
 - [ ] Face and pose match the line's emotion (never `laugh` under a scary line, never `idle` during action).
 
