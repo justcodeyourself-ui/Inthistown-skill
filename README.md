@@ -12,10 +12,13 @@
 
 | Skill | Path | Purpose |
 |---|---|---|
-| `inthistown` | `.agents/skills/inthistown/SKILL.md` | Primary 3D Roblox animation pipeline (`DirectedShort`, 42 poses, 57 faces, 22 presets, and Sculta auto-creation) |
+| `inthistouwnskill` | `.agents/skills/inthistouwnskill/SKILL.md` | Slash-command entry point (`/inthistouwnskill <prompt>`) for fast Blender-quality 3D Roblox animations |
+| `inthistown` | `.agents/skills/inthistown/SKILL.md` | Full 3D Roblox animation pipeline (`DirectedShort`, 42 poses, 57 faces, 22 presets, and Sculta auto-creation) |
 | `think-check` | `.agents/skills/think-check/SKILL.md` | Pre-build and pre-render checklist (spacing, camera occlusion, missing 3D assets, emotion match, `tsc --noEmit`) |
 | `inthistown-render` | `.agents/skills/inthistown-render/SKILL.md` | Automated verification gates, stills inspection, MP4 render (with `--sequence` + FFmpeg mux fallback), and `ffprobe` |
 | `agent-task-workflow` | `.agents/skills/agent-task-workflow/SKILL.md` | Cross-session task memory using `context.md` and `todo.md` |
+
+Also includes `.claude/commands/inthistouwnskill.md` so Claude Code users can run `/inthistouwnskill <prompt>` directly.
 
 ---
 

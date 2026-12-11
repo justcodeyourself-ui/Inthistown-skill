@@ -1,0 +1,55 @@
+---
+name: inthistouwnskill
+description: >-
+  Slash-command entry point (/inthistouwnskill <prompt>) for InThisTown 3D Roblox
+  Animation Studio. Takes any story prompt and executes the fast, Blender-quality
+  3D Roblox animation pipeline end-to-end with DirectedShort, 42 poses, 57 faces,
+  ACES Filmic lighting, and Sculta WASM auto-character creation.
+---
+
+# /inthistouwnskill — Fast Blender-Quality 3D Roblox Animation
+
+When the user invokes `/inthistouwnskill <prompt>` (or `/inthistown <prompt>`), treat everything
+after the command as the story/animation prompt and execute this fast-track pipeline
+immediately without asking unnecessary clarifying questions.
+
+## Fast-Track Execution (Zero-Fail Order)
+
+1. **Sync Memory (`todo.md` + `context.md`)**
+   - Read `context.md` and `todo.md`. Add the new Short slug to `todo.md` under `In progress`.
+
+2. **Scaffold (`1 command`)**
+   ```powershell
+   node scripts/new-short.mjs <slug> --title "<Title>"
+   ```
+
+3. **Write Story (`stories/<slug>.json`) & Synthesize Voice (`1 command`)**
+   - 12-34 beats, opens with `In this town` or `In this world`, every beat <= 5.0s, zero emojis.
+   - Run Kokoro TTS:
+     ```powershell
+     python scripts/generate-kokoro-tts.py --script stories/<slug>.json --out-wav public/audio/<slug>.wav --out-json src/data/<slug>-cues.json
+     ```
+
+4. **Auto-Create Missing 3D Characters / Props (`sculta-build.mjs`)**
+   - Check `CHARACTER_PRESETS`, `SCULTA_CHARACTERS`, and `READY_CHARACTERS` in `src/assets/catalog.ts`.
+   - For any character or prop in the prompt not found in `catalog.ts`, generate a watertight beveled R6 `.glb` in <30ms:
+     ```powershell
+     node scripts/sculta-build.mjs --ensure <snake_case_name> --color "#2255cc" --accent "#ffaa00" --hat crown --preview
+     ```
+
+5. **Direct Blender-Quality 3D Scene (`src/scenes/<PascalCase>Short.tsx`)**
+   - Use `<DirectedShort />` (already configured with **ACES Filmic tone mapping**, **3-point Blender studio rim lighting**, **2048px soft shadows**, **6-frame smooth pose blending**, **single-pass `gl.render()`**, and `defaultPoseSpeed={1.25}`).
+   - Cast via `CHARACTER_PRESETS` (22 archetypes) or `{sculta: '<name>'}`.
+   - Direct every beat in `BEATS` using:
+     - **42 Animations (`PoseName`)**: `idle`, `walk`, `run`, `sprint`, `talk`, `wave`, `shocked`, `point`, `sit`, `panic`, `celebrate`, `sneak`, `angry`, `crossArms`, `facepalm`, `cry`, `salute`, `handsUp`, `collapse`, `shrug`, `clap`, `jump`, `fall`, `dance`, `spin`, `nod`, `shakeHead`, `think`, `laugh`, `sleep`, `tired`, `bow`, `flex`, `punch`, `kick`, `block`, `crouch`, `climb`, `swim`, `pray`, `cheer`, `stumble`.
+     - **57 Faces (`FACE_EMOTIONS`)** + **9 Face Overlays (`FACE_OVERLAYS`)** matched to every line's emotion.
+     - **7 Camera Presets**: `speakerMcu`, `twoShot`, `establishing`, `lowAngle`, `orbit`, `dollyZoom`, `custom` + `shake` on impact beats.
+   - Keep characters >= 2.6 units apart standing, >= 3.2 gesturing/moving.
+
+6. **Think-Check & Render (`think-check` + `inthistown-render`)**
+   - Run `npx.cmd tsc --noEmit` and `node scripts/verify-short.mjs <slug> --stills`.
+   - Inspect stills for framing, spacing, and captions.
+   - Render MP4: `npx.cmd remotion render src/index.ts <CompositionId> out/<slug>.mp4 --gl=angle` (or `--sequence` + `node scripts/mux-frames.mjs <slug>` if needed).
+   - Verify with `ffprobe` and mark `[x]` in `todo.md`.
+
+For full reference tables, see `.agents/skills/inthistown/SKILL.md` and its `references/` directory.

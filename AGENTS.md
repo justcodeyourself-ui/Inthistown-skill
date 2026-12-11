@@ -22,9 +22,8 @@ needs it.
    verify → review loop, plus how to discover and safely vet a skill from
    GitHub when nothing local covers the task. Don't re-derive that workflow
    here.
-3. For 3D Roblox Shorts and animations, load:
-   - **`.agents/skills/inthistown/SKILL.md`** — studio pipeline, `DirectedShort`,
-     42 poses, 57 faces, 22 presets, and `sculta-build.mjs` auto-creation.
+3. For 3D Roblox Shorts and animations (or when invoked with `/inthistouwnskill <prompt>` or `/inthistown <prompt>`), load:
+   - **`.agents/skills/inthistouwnskill/SKILL.md`** (or `.agents/skills/inthistown/SKILL.md`) — fast Blender-quality pipeline, `DirectedShort`, 42 poses, 57 faces, 22 presets, and `sculta-build.mjs` auto-creation.
    - **`.agents/skills/think-check/SKILL.md`** — pre-build/pre-render checklist.
    - **`.agents/skills/inthistown-render/SKILL.md`** — stills, MP4 render, and `ffprobe`.
 
