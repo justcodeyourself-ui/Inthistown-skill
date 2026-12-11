@@ -13,6 +13,13 @@ When the user invokes `/inthistouwnskill <prompt>` (or `/inthistown <prompt>`), 
 after the command as the story/animation prompt and execute this fast-track pipeline
 immediately without asking unnecessary clarifying questions.
 
+## Multi-Subagent Orchestration (Parallel & Staged)
+
+For complex or full-production Shorts, delegate across the 5 specialized subagents in `.agents/subagents/`:
+- **Stage 1 (Parallel)**: `story-voice-agent` (story + Kokoro TTS + cues) || `sculta-modeler-agent` (auto-build any missing 3D characters/props via `sculta-3d` WASM, zero Blender).
+- **Stage 2 (Parallel / Co-directed)**: `character-animator-agent` (`CAST`, 42 poses, 57 faces, spacing) + `town-scene-agent` (3D town/interior sets, 3-point lighting, `cameraPresets`).
+- **Stage 3 (Gate & Ship)**: `qa-render-agent` (`think-check`, `tsc --noEmit`, `verify-short.mjs --stills`, MP4 render/mux, `ffprobe`, `todo.md` + `context.md`).
+
 ## Fast-Track Execution (Zero-Fail Order)
 
 1. **Sync Memory (`todo.md` + `context.md`)**

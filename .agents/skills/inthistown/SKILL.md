@@ -17,6 +17,8 @@ clean, deterministic, zero-clipping 3D animations on the first pass.
 1. Read `context.md` and `todo.md` at the project root (`agent-task-workflow`).
 2. Add or update your active task in `todo.md` (`In progress`).
 3. Load `think-check` before writing scene code, and `inthistown-render` before rendering.
+4. For multi-agent runs, split work across `.agents/subagents/`:
+   `story-voice-agent` || `sculta-modeler-agent` -> `character-animator-agent` + `town-scene-agent` -> `qa-render-agent`.
 
 ## Read Order (Only Read What You Need)
 | Need | File |

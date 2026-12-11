@@ -23,9 +23,10 @@ needs it.
    GitHub when nothing local covers the task. Don't re-derive that workflow
    here.
 3. For 3D Roblox Shorts and animations (or when invoked with `/inthistouwnskill <prompt>` or `/inthistown <prompt>`), load:
-   - **`.agents/skills/inthistouwnskill/SKILL.md`** (or `.agents/skills/inthistown/SKILL.md`) — fast Blender-quality pipeline, `DirectedShort`, 42 poses, 57 faces, 22 presets, and `sculta-build.mjs` auto-creation.
+   - **`.agents/skills/inthistouwnskill/SKILL.md`** (or `.agents/skills/inthistown/SKILL.md`) — fast Blender-quality pipeline (zero Blender required), `DirectedShort`, 42 poses, 57 faces, 22 presets, and `sculta-build.mjs` auto-creation.
    - **`.agents/skills/think-check/SKILL.md`** — pre-build/pre-render checklist.
    - **`.agents/skills/inthistown-render/SKILL.md`** — stills, MP4 render, and `ffprobe`.
+   - **`.agents/subagents/`** — 5 specialized subagents (`story-voice-agent`, `sculta-modeler-agent`, `character-animator-agent`, `town-scene-agent`, `qa-render-agent`) for parallel character, town, 3D modeling, and render work.
 
 ## Tool-use conventions (apply on every turn)
 

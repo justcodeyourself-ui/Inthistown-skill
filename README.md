@@ -6,7 +6,23 @@
 
 ## Overview
 
-`Inthistown-skill` packages the **InThisTown** 3D animation studio skill suite so any agentic IDE or CLI can plan, build, verify, and render 9:16 (`1080x1920 @ 30fps`) Roblox-style 3D storytelling animations with zero clipping, fast pacing, and automatic 3D character creation via `sculta-3d` WASM.
+`Inthistown-skill` packages the **InThisTown** 3D animation studio skill suite and **multi-subagent architecture** so any agentic IDE or CLI can plan, model, animate, verify, and render Blender-quality 9:16 (`1080x1920 @ 30fps`) Roblox-style 3D storytelling animations **without installing or running Blender**.
+
+### Why Zero-Blender?
+- **Blender-Grade Look in Three.js**: Uses `THREE.ACESFilmicToneMapping`, 3-point studio rim lighting, `2048x2048` soft shadows, procedural PBR bump materials, and 6-frame smooth pose blending.
+- **Instant 3D Modeling via `sculta-3d` WASM**: Generates watertight, beveled `.glb` characters, hats, and props in ~4-40 ms using pure-Rust WASM — zero heavy Blender headless processes or brittle `bpy` scripts.
+
+### Multi-Subagent Architecture (`.agents/subagents/`)
+
+Multiple specialized subagents divide and parallelize the work:
+
+| Stage | Subagent | Role |
+|---|---|---|
+| Stage 1 (Parallel) | `story-voice-agent` | Story JSON (12-34 beats), SFX tags, Kokoro ONNX TTS + word cues |
+| Stage 1 (Parallel) | `sculta-modeler-agent` | Checks `catalog.ts` and builds missing 3D characters/props via `sculta-3d` WASM |
+| Stage 2 (Co-directed) | `character-animator-agent` | Casts presets/Sculta rigs, 42 poses, 57 faces, `moveTo` paths, `>= 2.6` spacing |
+| Stage 2 (Co-directed) | `town-scene-agent` | 3D town/interior sets, 3-point skybox lighting, `cameraPresets` with zero occlusion |
+| Stage 3 (Gate) | `qa-render-agent` | Runs `think-check`, `tsc --noEmit`, stills, MP4 render/mux, `ffprobe`, `todo.md`/`context.md` |
 
 ### Included Skills (`.agents/skills/`)
 
