@@ -17,7 +17,68 @@ import {loadSculta} from 'sculta-3d';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHAR_OUT_DIR = join(ROOT, 'public', 'assets', 'sculta', 'characters');
+const TOWN_OUT_DIR = join(ROOT, 'public', 'assets', 'sculta', 'town');
 const PREVIEW_OUT_DIR = join(ROOT, 'out', 'sculta');
+
+export const SCULTA_TOWN_SCRIPTS = {
+  park_bench: `
+# Roblox Park Bench - wooden slats + iron armrests
+_seat = box(2.6, 0.72, 0.14, at=(0, 0, 0.62)) | bevel(all, 0.03)
+_back = box(2.6, 0.14, 0.72, at=(0, 0.32, 1.05)) | bevel(all, 0.03)
+Wood = _seat | add(_back) | mat("bench_wood", color=(0.56, 0.34, 0.18), roughness=0.72)
+
+_leg_l = box(0.14, 0.68, 0.62, at=(-1.12, 0, 0.31)) | bevel(all, 0.02)
+_leg_r = box(0.14, 0.68, 0.62, at=(1.12, 0, 0.31)) | bevel(all, 0.02)
+_arm_l = box(0.14, 0.72, 0.12, at=(-1.12, 0, 0.88)) | bevel(all, 0.02)
+_arm_r = box(0.14, 0.72, 0.12, at=(1.12, 0, 0.88)) | bevel(all, 0.02)
+Iron = _leg_l | add(_leg_r) | add(_arm_l) | add(_arm_r) | mat("bench_iron", color=(0.18, 0.2, 0.24), metallic=0.8, roughness=0.35)
+`,
+
+  fire_hydrant: `
+# Classic Red Roblox Fire Hydrant
+_base = cyl(0.32, 0.14, segs=12, at=(0, 0, 0.07))
+_body = cyl(0.24, 0.85, segs=12, at=(0, 0, 0.52))
+_cap = sphere(0.25, at=(0, 0, 0.96))
+_nozzle_l = cyl(0.1, 0.72, segs=10) | rot(0, 90, 0) | move(0, 0, 0.68)
+_nozzle_f = cyl(0.11, 0.35, segs=10) | rot(90, 0, 0) | move(0, -0.18, 0.68)
+Hydrant = _base | add(_body) | add(_cap) | add(_nozzle_l) | add(_nozzle_f)
+  | mat("hydrant_red", color=(0.86, 0.14, 0.14), metallic=0.35, roughness=0.32)
+`,
+
+  roblox_car: `
+# Classic Blocky Beveled Roblox Sedan
+_chassis = box(4.2, 2.0, 0.82, at=(0, 0, 0.68)) | bevel(all, 0.1)
+_cabin = box(2.2, 1.82, 0.82, at=(0.15, 0, 1.48)) | bevel(all, 0.12)
+Body = _chassis | add(_cabin) | mat("car_paint", color=(0.16, 0.44, 0.86), metallic=0.45, roughness=0.28)
+
+_win = box(2.26, 1.64, 0.56, at=(0.15, 0, 1.48)) | bevel(all, 0.05)
+Windows = _win | mat("car_glass", color=(0.12, 0.18, 0.26), metallic=0.75, roughness=0.12)
+
+_w1 = cyl(0.42, 0.32, segs=16) | rot(90, 0, 0) | move(-1.25, -0.95, 0.42)
+_w2 = cyl(0.42, 0.32, segs=16) | rot(90, 0, 0) | move(1.25, -0.95, 0.42)
+_w3 = cyl(0.42, 0.32, segs=16) | rot(90, 0, 0) | move(-1.25, 0.95, 0.42)
+_w4 = cyl(0.42, 0.32, segs=16) | rot(90, 0, 0) | move(1.25, 0.95, 0.42)
+Wheels = _w1 | add(_w2) | add(_w3) | add(_w4) | mat("car_tire", color=(0.1, 0.11, 0.13), roughness=0.82)
+
+_hl1 = box(0.14, 0.36, 0.22, at=(-2.08, -0.62, 0.72))
+_hl2 = box(0.14, 0.36, 0.22, at=(-2.08, 0.62, 0.72))
+Headlights = _hl1 | add(_hl2) | mat("car_lights", color=(1.0, 0.96, 0.78), emissive=(1.0, 0.94, 0.7), emissive_strength=1.8)
+`,
+
+  trash_bin: `
+# Street Trash Bin
+_can = cyl(0.36, 0.95, segs=14, at=(0, 0, 0.48)) | bevel(bottom_rim, 0.04)
+_lid = cyl(0.4, 0.12, segs=14, at=(0, 0, 0.98)) | bevel(top_rim, 0.04)
+Bin = _can | add(_lid) | mat("bin_steel", color=(0.24, 0.36, 0.28), metallic=0.55, roughness=0.4)
+`,
+
+  traffic_cone: `
+# Safety Traffic Cone
+_base = box(0.68, 0.68, 0.08, at=(0, 0, 0.04)) | bevel(all, 0.02)
+_cone = cone(0.24, 0.06, 0.78, at=(0, 0, 0.45))
+Cone = _base | add(_cone) | mat("cone_orange", color=(0.98, 0.42, 0.06), roughness=0.35)
+`,
+};
 
 export const SCULTA_CHARACTER_SCRIPTS = {
   cyber_knight: `
@@ -232,6 +293,19 @@ async function main() {
 
   const preview = flags.get('preview') === true || typeof flags.get('preview') === 'string';
   const engine = await loadSculta();
+
+  if (flags.get('all-town') === true) {
+    for (const [name, code] of Object.entries(SCULTA_TOWN_SCRIPTS)) {
+      console.log(`Building Sculta town model: ${name}`);
+      await buildScript({
+        engine,
+        code,
+        outGlb: join(TOWN_OUT_DIR, `${name}.glb`),
+        previewPng: preview ? join(PREVIEW_OUT_DIR, `town_${name}.png`) : null,
+      });
+    }
+    return;
+  }
 
   if (flags.get('all-characters') === true) {
     for (const [name, code] of Object.entries(SCULTA_CHARACTER_SCRIPTS)) {

@@ -27,7 +27,7 @@ Run this checklist mentally and via commands before declaring any scene ready to
 - [ ] Every `face` key exists in `FACE_EMOTIONS` (57 faces) and every `pose` key exists in `PoseName` (42 animations).
 
 ## 4. Spatial & Camera Gate (No Clipping, No Back-of-Head)
-- [ ] Characters in the same beat satisfy scale-aware spacing: `distXZ >= 1.35 * (scaleA + scaleB)` (`>= 2.7` for normal `scale=1` characters, `>= 4.5` against a `scale=2.3` giant monster) across the entire `pos -> moveTo` path.
+- [ ] Characters in the same beat satisfy scale-aware spacing: `distXZ >= 1.5 * (scaleA + scaleB)` (`>= 3.0` for normal `scale=1` characters) and **`>= 2.1 * (scaleA + scaleB)`** (`>= 6.93` against a `scale=2.3` giant monster) across the entire `pos -> moveTo` path so swinging arms never clip.
 - [ ] Giant characters (`scale > 1.5`) are placed in open zones (e.g. `RobloxTown` street `z = -3.8..+3.8`), never inside City Hall (`z = -15..-9.0`) or trees (`±9.2, -7.8`).
 - [ ] Extras only appear in the beats they belong to (gated via `BEATS[beatId].actors`).
 - [ ] Every dialogue beat frames the active speaker (`speakerMcu` or `lowAngle`) on their X axis with no other character between camera and speaker.
