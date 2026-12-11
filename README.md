@@ -1,0 +1,59 @@
+# Inthistown-skill
+
+> **Note:** This is a vibecoded skill built for fast, deterministic 3D Roblox-style Shorts and animation authoring across lightweight and flagship AI coding models (DeepSeek, Gemini, Claude, Codex, Cursor).
+
+---
+
+## Overview
+
+`Inthistown-skill` packages the **InThisTown** 3D animation studio skill suite so any agentic IDE or CLI can plan, build, verify, and render 9:16 (`1080x1920 @ 30fps`) Roblox-style 3D storytelling animations with zero clipping, fast pacing, and automatic 3D character creation via `sculta-3d` WASM.
+
+### Included Skills (`.agents/skills/`)
+
+| Skill | Path | Purpose |
+|---|---|---|
+| `inthistown` | `.agents/skills/inthistown/SKILL.md` | Primary 3D Roblox animation pipeline (`DirectedShort`, 42 poses, 57 faces, 22 presets, and Sculta auto-creation) |
+| `think-check` | `.agents/skills/think-check/SKILL.md` | Pre-build and pre-render checklist (spacing, camera occlusion, missing 3D assets, emotion match, `tsc --noEmit`) |
+| `inthistown-render` | `.agents/skills/inthistown-render/SKILL.md` | Automated verification gates, stills inspection, MP4 render (with `--sequence` + FFmpeg mux fallback), and `ffprobe` |
+| `agent-task-workflow` | `.agents/skills/agent-task-workflow/SKILL.md` | Cross-session task memory using `context.md` and `todo.md` |
+
+---
+
+## Installation
+
+Copy `.agents/skills/` and `AGENTS.md` into the root of your `roblox-remotion` (or compatible Remotion + Three.js) repository:
+
+```powershell
+# Clone the skill repository
+git clone https://github.com/justcodeyourself-ui/Inthistown-skill.git
+
+# Copy skills into your project
+Copy-Item -Path Inthistown-skill\.agents\skills\* -Destination <your-project>\.agents\skills\ -Recurse -Force
+Copy-Item -Path Inthistown-skill\AGENTS.md -Destination <your-project>\AGENTS.md -Force
+Copy-Item -Path Inthistown-skill\scripts\sculta-build.mjs -Destination <your-project>\scripts\sculta-build.mjs -Force
+```
+
+Ensure `sculta-3d` is installed in your project if you use the Sculta 3D character/prop generator:
+
+```powershell
+npm install sculta-3d
+```
+
+---
+
+## Key Features
+
+- **42 Ready-Made Character Animations**: `idle`, `walk`, `run`, `sprint`, `talk`, `wave`, `shocked`, `point`, `sit`, `panic`, `celebrate`, `sneak`, `angry`, `crossArms`, `facepalm`, `cry`, `salute`, `handsUp`, `collapse`, `shrug`, `clap`, `jump`, `fall`, `dance`, `spin`, `nod`, `shakeHead`, `think`, `laugh`, `sleep`, `tired`, `bow`, `flex`, `punch`, `kick`, `block`, `crouch`, `climb`, `swim`, `pray`, `cheer`, `stumble`.
+- **Smooth Pose Blending & Speed Control**: 6-frame joint easing across shot transitions and `defaultPoseSpeed={1.2}` for snappy Shorts pacing.
+- **57 Facial Expressions & 9 Face Overlays**: Hot-swapped in-place without re-cloning GLTF geometry.
+- **Auto-Create Missing 3D Characters with Sculta (`scripts/sculta-build.mjs`)**:
+  ```powershell
+  node scripts/sculta-build.mjs --ensure <snake_case_name> --color "#2255cc" --accent "#ffaa00" --hat crown --preview
+  ```
+- **Lower-Model Friendly**: Deterministic `DirectedShort` beat tables, `CHARACTER_PRESETS`, `cameraPresets`, and `think-check` / `inthistown-render` checklists keep smaller models aligned with zero-fail results.
+
+---
+
+## License
+
+MIT

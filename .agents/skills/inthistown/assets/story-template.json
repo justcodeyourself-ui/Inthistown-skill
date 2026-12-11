@@ -1,0 +1,95 @@
+{
+  "title": "The Placeholder Law",
+  "slug": "placeholder-law",
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "mood": "comedy",
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "In this town, the Mayor passed one completely absurd law.",
+      "sfx": "gavel"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "mayor",
+      "text": "Nobody is allowed to do the normal thing, ever again!",
+      "sfx": "tick"
+    },
+    {
+      "id": "hook_3",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "And anyone who breaks the rule goes straight to jail.",
+      "sfx": "siren_short"
+    },
+    {
+      "id": "world_1",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "Every single morning, the whole town wakes up and obeys.",
+      "sfx": "chime"
+    },
+    {
+      "id": "world_2",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "At the bakery, at the hospital, at the school, everyone follows it.",
+      "sfx": "tick"
+    },
+    {
+      "id": "world_3",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "Kids even practice the law at home, just to survive the walk to school.",
+      "sfx": "pop"
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "Everyone obeyed, except my best friend, who had a very bad week.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "All morning his hands were shaking, and the whole street was watching him.",
+      "sfx": "warn_beep"
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Then, right in front of City Hall, he slipped.",
+      "sfx": "thud"
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "police",
+      "text": "FREEZE! You just broke the law in front of everybody!",
+      "sfx": "siren_full"
+    },
+    {
+      "id": "twist_1",
+      "scene": "twist",
+      "speaker": "mayor",
+      "text": "WAIT! That is not what the law says at all!",
+      "sfx": "boom",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "And for the first time in ten years, the whole town finally relaxed.",
+      "sfx": "finale_swell"
+    }
+  ]
+}

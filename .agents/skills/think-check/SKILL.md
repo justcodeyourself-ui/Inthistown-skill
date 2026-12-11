@@ -1,0 +1,38 @@
+---
+name: think-check
+description: >-
+  Pre-build and pre-render verification checklist for InThisTown 3D Roblox
+  animations. Designed so both lightweight and flagship models catch spacing,
+  camera occlusion, missing 3D assets, pose/face mismatches, and TypeScript errors
+  before rendering.
+---
+
+# Think-Check — Pre-Build & Pre-Render Gate
+
+Run this checklist mentally and via commands before declaring any scene ready to render.
+
+## 1. Context & Task Sync
+- [ ] `context.md` read; conventions and known gotchas respected.
+- [ ] `todo.md` updated with current task status (`in_progress` -> `done`).
+
+## 2. Story & Audio Gate
+- [ ] Story opens with `In this town` or `In this world`.
+- [ ] Every beat is 0.5s - 5.0s; total duration 30s - 72s.
+- [ ] Zero Unicode emojis in `stories/<slug>.json`, props, or textures.
+- [ ] `public/audio/<slug>.wav` and `src/data/<slug>-cues.json` regenerated after any text edit.
+
+## 3. Cast & Missing 3D Asset Gate
+- [ ] Every character in `CAST` resolves to a valid `CHARACTER_PRESETS`, `SCULTA_CHARACTERS`, or `OUTFITS` + `HAIRSTYLES` + `HATS` key in `src/assets/catalog.ts`.
+- [ ] Any character or prop needed by the story that was missing from `catalog.ts` was generated with `node scripts/sculta-build.mjs --ensure ...` or `--file ...`.
+- [ ] Every `face` key exists in `FACE_EMOTIONS` (57 faces) and every `pose` key exists in `PoseName` (42 animations).
+
+## 4. Spatial & Camera Gate (No Clipping, No Back-of-Head)
+- [ ] Characters in the same beat are >= 2.6 units apart standing, >= 3.2 units apart moving/gesturing.
+- [ ] Extras only appear in the beats they belong to (gated via `BEATS[beatId].actors`).
+- [ ] Every dialogue beat frames the active speaker (`speakerMcu` or `lowAngle`) on their X axis with no other character between camera and speaker.
+- [ ] No static holds: every shot uses a `cameraPresets` helper or `from` -> `to` interpolation.
+- [ ] Face and pose match the line's emotion (never `laugh` under a scary line, never `idle` during action).
+
+## 5. Technical Gate
+- [ ] `npx.cmd tsc --noEmit` exits `0`.
+- [ ] `node scripts/verify-short.mjs <slug>` passes all automated gates.
