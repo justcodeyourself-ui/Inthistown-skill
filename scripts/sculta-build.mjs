@@ -84,7 +84,7 @@ LeftLeg = box(0.92, 0.92, 1.98, at=(-0.5, 0, 0.99)) | bevel(all, 0.06)
 RightLeg = box(0.92, 0.92, 1.98, at=(0.5, 0, 0.99)) | bevel(all, 0.06)
   | mat("suit_black", color=(0.1, 0.11, 0.15), roughness=0.55)
 
-_lapel = box(0.32, 0.16, 1.3, at=(0, 0.48, 3.1)) | bevel(all, 0.04)
+_lapel = box(0.32, 0.16, 1.3, at=(0, -0.48, 3.1)) | bevel(all, 0.04)
 Torso = box(1.98, 1.02, 1.98, at=(0, 0, 3.0)) | bevel(all, 0.08)
   | add(_lapel)
   | mat("royal_crimson", color=(0.68, 0.1, 0.18), roughness=0.45)
@@ -94,13 +94,51 @@ LeftArm = box(0.9, 0.9, 1.94, at=(-1.5, 0, 2.98)) | bevel(all, 0.06)
 RightArm = box(0.9, 0.9, 1.94, at=(1.5, 0, 2.98)) | bevel(all, 0.06)
   | mat("royal_crimson", color=(0.68, 0.1, 0.18), roughness=0.45)
 
-Head = box(1.16, 1.16, 1.16, at=(0, 0, 4.62)) | bevel(all, 0.14)
+Head = cyl(0.6, 1.18, segs=24, at=(0, 0, 4.62)) | bevel(top_rim, 0.2) | bevel(bottom_rim, 0.18)
   | mat("skin_warm", color=(0.95, 0.8, 0.66), roughness=0.55)
 
 _crown_base = cyl(0.64, 0.28, segs=8, at=(0, 0, 5.32))
-_crown_gem = box(0.22, 0.22, 0.22, at=(0, 0.56, 5.36)) | bevel(all, 0.04)
+_crown_gem = box(0.22, 0.22, 0.22, at=(0, -0.56, 5.36)) | bevel(all, 0.04)
 Crown = _crown_base | add(_crown_gem)
   | mat("royal_gold", color=(0.95, 0.76, 0.18), metallic=0.92, roughness=0.18)
+`,
+
+  giant_monster: `
+# Giant Roblox Kaiju Monster - R6 blocky proportions, curved horns, dorsal spines, tail, rounded R6 head
+LeftLeg = box(1.02, 1.04, 1.98, at=(-0.54, 0, 0.99)) | bevel(all, 0.07)
+  | mat("kaiju_skin", color=(0.18, 0.22, 0.28), roughness=0.6)
+RightLeg = box(1.02, 1.04, 1.98, at=(0.54, 0, 0.99)) | bevel(all, 0.07)
+  | mat("kaiju_skin", color=(0.18, 0.22, 0.28), roughness=0.6)
+
+_belly = box(1.38, 0.24, 1.55, at=(0, -0.48, 2.95)) | bevel(all, 0.06)
+_spine1 = cone(0.24, 0.04, 0.65) | rot(75, 0, 0) | move(0, 0.62, 3.6)
+_spine2 = cone(0.26, 0.04, 0.7) | rot(85, 0, 0) | move(0, 0.64, 2.9)
+_tail = box(0.55, 1.35, 0.55, at=(0, 1.05, 2.15)) | bevel(all, 0.08)
+Torso = box(2.16, 1.12, 2.02, at=(0, 0, 3.0)) | bevel(all, 0.09)
+  | add(_belly)
+  | add(_spine1)
+  | add(_spine2)
+  | add(_tail)
+  | mat("kaiju_torso", color=(0.14, 0.32, 0.24), roughness=0.52)
+
+_sp_l = cone(0.42, 0.06, 0.7) | rot(0, -25, 0) | move(-1.62, 0, 4.1)
+LeftArm = box(0.98, 0.98, 2.0, at=(-1.6, 0, 2.98)) | bevel(all, 0.07)
+  | add(_sp_l)
+  | mat("kaiju_arms", color=(0.18, 0.38, 0.28), roughness=0.55)
+
+_sp_r = cone(0.42, 0.06, 0.7) | rot(0, 25, 0) | move(1.62, 0, 4.1)
+RightArm = box(0.98, 0.98, 2.0, at=(1.6, 0, 2.98)) | bevel(all, 0.07)
+  | add(_sp_r)
+  | mat("kaiju_arms", color=(0.18, 0.38, 0.28), roughness=0.55)
+
+# Rounded Roblox R6 Head so FACE_EMOTIONS mount cleanly on +Z front
+Head = cyl(0.62, 1.2, segs=24, at=(0, 0, 4.62)) | bevel(top_rim, 0.2) | bevel(bottom_rim, 0.18)
+  | mat("kaiju_head", color=(0.22, 0.46, 0.34), roughness=0.5)
+
+_horn_l = cone(0.2, 0.03, 0.85) | rot(-15, -22, 0) | move(-0.48, -0.08, 5.42)
+_horn_r = cone(0.2, 0.03, 0.85) | rot(-15, 22, 0) | move(0.48, -0.08, 5.42)
+Helmet = _horn_l | add(_horn_r)
+  | mat("kaiju_horns", color=(0.88, 0.22, 0.16), emissive=(0.6, 0.08, 0.04), emissive_strength=0.6, roughness=0.3)
 `,
 };
 
@@ -126,7 +164,7 @@ Crown = cyl(0.64, 0.28, segs=8, at=(0, 0, 5.32))
   | mat("hat_gold", color=${accentRgb}, metallic=0.9, roughness=0.2)`;
   } else if (hat === 'visor') {
     hatBlock = `
-Visor = box(1.02, 0.22, 0.34, at=(0, 0.54, 4.68)) | bevel(all, 0.04)
+Visor = box(1.02, 0.22, 0.34, at=(0, -0.54, 4.68)) | bevel(all, 0.04)
   | mat("hat_visor", color=${accentRgb}, emissive=${accentRgb}, emissive_strength=2.0)`;
   } else if (hat === 'tophat') {
     hatBlock = `
@@ -150,7 +188,7 @@ LeftArm = box(0.9, 0.9, 1.94, at=(-1.5, 0, 2.98)) | bevel(all, 0.06)
   | mat("arms", color=${mainRgb}, roughness=0.45)
 RightArm = box(0.9, 0.9, 1.94, at=(1.5, 0, 2.98)) | bevel(all, 0.06)
   | mat("arms", color=${mainRgb}, roughness=0.45)
-Head = box(1.16, 1.16, 1.16, at=(0, 0, 4.62)) | bevel(all, 0.14)
+Head = cyl(0.6, 1.18, segs=24, at=(0, 0, 4.62)) | bevel(top_rim, 0.2) | bevel(bottom_rim, 0.18)
   | mat("head", color=${skinRgb}, roughness=0.55)${hatBlock}
 `;
 }

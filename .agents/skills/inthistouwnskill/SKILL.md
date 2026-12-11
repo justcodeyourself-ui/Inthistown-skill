@@ -37,9 +37,9 @@ For complex or full-production Shorts, delegate across the 5 specialized subagen
      python scripts/generate-kokoro-tts.py --script stories/<slug>.json --out-wav public/audio/<slug>.wav --out-json src/data/<slug>-cues.json
      ```
 
-4. **Auto-Create Missing 3D Characters / Props (`sculta-build.mjs`)**
-   - Check `CHARACTER_PRESETS`, `SCULTA_CHARACTERS`, and `READY_CHARACTERS` in `src/assets/catalog.ts`.
-   - For any character or prop in the prompt not found in `catalog.ts`, generate a watertight beveled R6 `.glb` in <30ms:
+4. **Web-Reference + Auto-Create Missing 3D Characters / Props (`sculta-build.mjs`)**
+   - Use `RobloxSeedCharacter` (`CHARACTER_PRESETS` / `OUTFITS`) for standard human Roblox avatars.
+   - For any custom monster, creature, or prop missing from `catalog.ts`, **search the web for Roblox R6 visual reference details** and generate a watertight beveled `.glb` in <50ms with `sculta-build.mjs` (rounded Roblox R6 `cyl` head, `-Y` = `+Z` front, `rot()` before `move()`):
      ```powershell
      node scripts/sculta-build.mjs --ensure <snake_case_name> --color "#2255cc" --accent "#ffaa00" --hat crown --preview
      ```
