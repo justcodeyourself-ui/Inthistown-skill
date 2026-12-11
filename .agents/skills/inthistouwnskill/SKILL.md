@@ -1,13 +1,13 @@
 ---
 name: inthistouwnskill
 description: >-
-  Slash-command entry point (/inthistouwnskill <prompt>) for InThisTown 3D Roblox
+  Slash-command entry point (/inthistouwnskill) for InThisTown 3D Roblox
   Animation Studio. Takes any story prompt and executes the fast, Blender-quality
   3D Roblox animation pipeline end-to-end with DirectedShort, 42 poses, 57 faces,
-  ACES Filmic lighting, and Sculta WASM auto-character creation.
+  textured character assets, directional shadows and camera-space overlap checks.
 ---
 
-# /inthistouwnskill — Fast Blender-Quality 3D Roblox Animation
+# /inthistouwnskill â€” Fast Blender-Quality 3D Roblox Animation
 
 When the user invokes `/inthistouwnskill <prompt>` (or `/inthistown <prompt>`), treat everything
 after the command as the story/animation prompt and execute this fast-track pipeline
@@ -25,7 +25,9 @@ For complex or full-production Shorts, delegate across the 5 specialized subagen
 1. **Sync Memory (`todo.md` + `context.md`)**
    - Read `context.md` and `todo.md`. Add the new Short slug to `todo.md` under `In progress`.
 
-2. **Scaffold (`1 command`)**
+2. Install the bundled stage and apply the DirectedShort integration from [the asset-stage workflow](../inthistown/references/asset-stage.md).
+
+   **Scaffold (`1 command`)**
    ```powershell
    node scripts/new-short.mjs <slug> --title "<Title>"
    ```
@@ -37,12 +39,9 @@ For complex or full-production Shorts, delegate across the 5 specialized subagen
      python scripts/generate-kokoro-tts.py --script stories/<slug>.json --out-wav public/audio/<slug>.wav --out-json src/data/<slug>-cues.json
      ```
 
-4. **Web-Reference + Auto-Create Missing 3D Characters / Props (`sculta-build.mjs`)**
-   - Use `RobloxSeedCharacter` (`CHARACTER_PRESETS` / `OUTFITS`) for standard human Roblox avatars.
-   - For any custom monster, creature, or prop missing from `catalog.ts`, **search the web for Roblox R6 visual reference details** and generate a watertight beveled `.glb` in <50ms with `sculta-build.mjs` (rounded Roblox R6 `cyl` head, `-Y` = `+Z` front, `rot()` before `move()`):
-     ```powershell
-     node scripts/sculta-build.mjs --ensure <snake_case_name> --color "#2255cc" --accent "#ffaa00" --hat crown --preview
-     ```
+4. **Cast textured models and check the shot**
+   - Follow [the asset-stage workflow](../inthistown/references/asset-stage.md) before scaffolding. Install the GLBs, connect the blocking check, and render the portable or Studio reference.
+   - Use actual Studio outfits, face decals and fitted hair for speaking leads. Approve a front and three-quarter close-up. Use the bundled courier or mechanic where appropriate. Replace generic blocking models before delivery.
 
 5. **Direct Blender-Quality 3D Scene (`src/scenes/<PascalCase>Short.tsx`)**
    - Use `<DirectedShort />` (already configured with **ACES Filmic tone mapping**, **3-point Blender studio rim lighting**, **2048px soft shadows**, **6-frame smooth pose blending**, **single-pass `gl.render()`**, and `defaultPoseSpeed={1.25}`).

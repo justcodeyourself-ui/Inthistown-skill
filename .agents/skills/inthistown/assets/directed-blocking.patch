@@ -1,0 +1,77 @@
+--- a/src/components/DirectedShort.tsx
++++ b/src/components/DirectedShort.tsx
+@@ -24,6 +24,7 @@
+   type ShotCamera,
+ } from '../animation/cameraPresets';
+ import {RobloxSeedCharacter} from './RobloxSeedCharacter';
++import {ShotCheck} from '../inthistown-stage/shot-check';
+ import {ScultaCharacter} from './ScultaCharacter';
+ import {ShortsHUD, type CaptionCue} from './ShortsHUD';
+ import type {SkyMode} from './RobloxSkybox';
+@@ -86,6 +87,7 @@
+ }
+ 
+ export interface DirectedShortProps {
++  checkBlocking?: boolean;
+   cuesData: CuesData;
+   audioPath: string;
+   cast: Record<string, CastMemberSpec>;
+@@ -155,6 +157,7 @@
+   beats,
+   defaultSkyMode = 'day',
+   defaultPoseSpeed = 1.25,
++  checkBlocking = false,
+   renderEnvironment,
+ }) => {
+   const frame = useCurrentFrame();
+@@ -286,6 +289,7 @@
+         }}
+         camera={{fov: cam.fov, near: 0.1, far: 250, position: cam.pos}}
+       >
++        {checkBlocking && <ShotCheck fullBody={false} />}
+         <CameraAndRenderCoordinator cam={cam} />
+         {renderEnvironment({frame, beat: activeBeat, beatProgress: t, skyMode})}
+ 
+@@ -301,8 +305,8 @@
+             : undefined;
+           if (member.kind === 'sculta') {
+             return (
++              <group key={actorId} name={actorId} userData={{shotActor: true}}>
+               <ScultaCharacter
+-                key={actorId}
+                 model={member.model}
+                 face={state.face ?? member.face ?? null}
+                 faceOverlay={state.faceOverlay !== undefined ? state.faceOverlay : member.faceOverlay}
+@@ -317,12 +321,13 @@
+                 scale={state.scale ?? 1}
+                 renderOnPose={false}
+               />
++              </group>
+             );
+           }
+           const cfg = member.config;
+           return (
++            <group key={actorId} name={actorId} userData={{shotActor: true}}>
+             <RobloxSeedCharacter
+-              key={actorId}
+               outfit={cfg.outfit}
+               hair={cfg.hair}
+               hat={cfg.hat}
+@@ -342,6 +347,7 @@
+               scale={state.scale ?? 1}
+               renderOnPose={false}
+             />
++            </group>
+           );
+         })}
+       </ThreeCanvas>
+--- a/scripts/new-short.mjs
++++ b/scripts/new-short.mjs
+@@ -200,6 +200,7 @@
+   <DirectedShort
+     cuesData={cuesData}
+     audioPath="audio/${slug}.wav"
++    checkBlocking
+     cast={CAST}
+     beats={BEATS}
+     renderEnvironment={({beat}) => {

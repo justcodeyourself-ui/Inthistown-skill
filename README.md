@@ -4,13 +4,28 @@
 
 ---
 
+## Render the reference shot
+
+The skill includes two original textured Roblox-style characters and the Lantern Station set. The two-second portrait shot shows the cast, their ground shadows and the space between their gestures.
+
+[Watch the reference shot](examples/lantern-station.mp4) · [See the Studio outfit example](examples/studio-cast.jpg)
+
+From a compatible Remotion project after copying the skills:
+
+```powershell
+node .agents/skills/inthistown/scripts/install-stage.mjs .
+npx remotion render src/inthistown-stage/preview.tsx PlatformTwoShot out/lantern-station.mp4 --gl=angle
+```
+
+To use exported Roblox clothing, hair and faces or enable the per-frame overlap check in newly scaffolded stories, follow [Cast, light and block a shot](.agents/skills/inthistown/references/asset-stage.md). The Studio example uses assets already present in roblox-remotion. The portable example includes its own cast and set.
+
 ## Overview
 
 `Inthistown-skill` packages the **InThisTown** 3D animation studio skill suite and **multi-subagent architecture** so any agentic IDE or CLI can plan, model, animate, verify, and render Blender-quality 9:16 (`1080x1920 @ 30fps`) Roblox-style 3D storytelling animations **without installing or running Blender**.
 
 ### Why Zero-Blender?
 - **Blender-Grade Look in Three.js**: Uses `THREE.ACESFilmicToneMapping`, 3-point studio rim lighting, `2048x2048` soft shadows, procedural PBR bump materials, and 6-frame smooth pose blending.
-- **Instant 3D Modeling via `sculta-3d` WASM**: Generates watertight, beveled `.glb` characters, hats, and props in ~4-40 ms using pure-Rust WASM — zero heavy Blender headless processes or brittle `bpy` scripts.
+- **Instant 3D Modeling via `sculta-3d` WASM**: Generates watertight, beveled `.glb` characters, hats, and props in ~4-40 ms using pure-Rust WASM â€” zero heavy Blender headless processes or brittle `bpy` scripts.
 
 ### Multi-Subagent Architecture (`.agents/subagents/`)
 
